@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package banquito.reportes;
+
+option java_multiple_files = true;
+option java_package = "com.grupob.banquito.reportes.grpc";
+
+service ReportesGrpc {
+  rpc ConsultarMorosidad (PeticionCorte) returns (RespuestaMorosidad);
+}
+
+message PeticionCorte {
+  string fecha_corte = 1;
+}
+
+message RespuestaMorosidad {
+  string fecha_corte = 1;
+  string saldo_por_vencer = 2;
+  string saldo_vencido = 3;
+  string saldo_en_litigio = 4;
+  string cartera_bruta = 5;
+  string saldo_castigado = 6;
+  string indice_morosidad = 7;
+}

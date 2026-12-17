@@ -1,0 +1,13 @@
+services:
+  reportes:
+    build: ./backend
+    environment:
+      SPRING_PROFILES_ACTIVE: ${PERFIL:-simulado}
+      PARAMETRIZACION_GRPC: ${PARAMETRIZACION_GRPC:-host.docker.internal:9108}
+      IDENTIDAD_GRPC: ${IDENTIDAD_GRPC:-host.docker.internal:9109}
+      CARTERA_GRPC: ${CARTERA_GRPC:-host.docker.internal:9103}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8107:8107"
+      - "9107:9107"

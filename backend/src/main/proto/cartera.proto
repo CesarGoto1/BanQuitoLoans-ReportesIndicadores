@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package banquito.cartera;
+
+option java_multiple_files = true;
+option java_package = "com.grupob.banquito.cartera.grpc";
+
+service CarteraGrpc {
+  rpc ConsultarFotografiaCartera (PeticionFotografiaCartera) returns (RespuestaFotografiaCartera);
+}
+
+message PeticionFotografiaCartera {
+  string fecha_corte = 1;
+}
+
+message OperacionFotografia {
+  int32 id_operacion = 1;
+  int32 id_cliente = 2;
+  string codigo_tramo = 3;
+  string estado_cartera = 4;
+  int32 dias_mora = 5;
+  string saldo_capital = 6;
+  string valor_provision = 7;
+  string monto_original = 8;
+  int32 plazo_meses = 9;
+  string sistema_amortizacion = 10;
+}
+
+message RespuestaFotografiaCartera {
+  bool confirmada = 1;
+  repeated OperacionFotografia operaciones = 2;
+}
