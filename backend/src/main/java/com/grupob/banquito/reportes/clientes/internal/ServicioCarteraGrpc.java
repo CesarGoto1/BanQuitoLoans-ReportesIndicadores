@@ -4,8 +4,8 @@ import com.grupob.banquito.reportes.clientes.FotografiaCartera;
 import com.grupob.banquito.reportes.clientes.OperacionFotografia;
 import com.grupob.banquito.reportes.clientes.ServicioCartera;
 import com.grupob.banquito.reportes.clientes.ServicioNoDisponibleException;
-import com.grupob.banquito.cartera.grpc.CarteraGrpcGrpc;
-import com.grupob.banquito.cartera.grpc.PeticionFotografiaCartera;
+import com.grupob.banquito.gestioncartera.grpc.GestionCarteraGrpcGrpc;
+import com.grupob.banquito.gestioncartera.grpc.PeticionFotografiaCartera;
 import io.grpc.StatusRuntimeException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -17,11 +17,11 @@ import org.springframework.stereotype.Service;
 @Profile("!simulado")
 class ServicioCarteraGrpc implements ServicioCartera {
 
-    private final CarteraGrpcGrpc.CarteraGrpcBlockingStub stub;
+    private final GestionCarteraGrpcGrpc.GestionCarteraGrpcBlockingStub stub;
     private final PlazoGrpc plazo;
 
     ServicioCarteraGrpc(GrpcChannelFactory canales, PlazoGrpc plazo) {
-        this.stub = CarteraGrpcGrpc.newBlockingStub(canales.createChannel("cartera"));
+        this.stub = GestionCarteraGrpcGrpc.newBlockingStub(canales.createChannel("cartera"));
         this.plazo = plazo;
     }
 

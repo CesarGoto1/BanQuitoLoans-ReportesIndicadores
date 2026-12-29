@@ -38,17 +38,17 @@ class ServicioReportesImpl implements ServicioReportes {
 
     @Override
     public ResultadoMorosidad morosidad(LocalDate fechaCorte) {
-        return calcularMorosidad(corte(fechaCorte, false).corte());
+        return calcularMorosidad(corte(fechaCorte).corte());
     }
 
     @Override
     public ResultadoComposicionCartera composicion(LocalDate fechaCorte) {
-        return calcularComposicion(corte(fechaCorte, false).corte());
+        return calcularComposicion(corte(fechaCorte).corte());
     }
 
     @Override
     public ResultadoSaludCartera salud(LocalDate fechaCorte) {
-        CorteConDatos datos = corte(fechaCorte, false);
+        CorteConDatos datos = corte(fechaCorte);
         ResultadoMorosidad morosidad = calcularMorosidad(datos.corte());
         return new CalculadoraSaludCartera().calcular(datos.corte(), datos.datos(), morosidad,
                 new CalculadoraConcentracion().calcular(datos.corte(), datos.datos()));
@@ -62,15 +62,15 @@ class ServicioReportesImpl implements ServicioReportes {
         if (!fechaInicial.isBefore(fechaFinal)) {
             throw new IllegalArgumentException("La fecha inicial debe ser anterior a la fecha final.");
         }
-        return new CalculadoraRollRate().calcular(corte(fechaInicial, true).corte(), corte(fechaFinal, true).corte());
+        return new CalculadoraRollRate().calcular(corte(fechaInicial).corte(), corte(fechaFinal).corte());
     }
 
-    private CorteConDatos corte(LocalDate fecha, boolean exigirConfirmada) {
+    private CorteConDatos corte(LocalDate fecha) {
         if (fecha == null) {
             throw new IllegalArgumentException("La fecha de corte es obligatoria.");
         }
         FotografiaCartera foto = cartera.fotografia(fecha);
-        if (exigirConfirmada && (!foto.confirmada() || foto.operaciones().isEmpty())) {
+        if (!foto.confirmada() || foto.operaciones().isEmpty()) {
             throw new IllegalStateException("Fotografía no confirmada para " + fecha
                     + ". El cierre del día debe estar completado y la fotografía generada.");
         }

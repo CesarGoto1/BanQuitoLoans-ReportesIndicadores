@@ -74,6 +74,14 @@ class ServicioReportesImplTest {
     }
 
     @Test
+    void losReportesDeUnaFechaSinFotografiaSeRechazan() {
+        assertThatThrownBy(() -> servicio(false).morosidad(FIN))
+                .isInstanceOf(IllegalStateException.class).hasMessageContaining("no confirmada");
+        assertThatThrownBy(() -> servicio(false).composicion(FIN))
+                .isInstanceOf(IllegalStateException.class).hasMessageContaining("no confirmada");
+    }
+
+    @Test
     void elRollRateExigeFechaInicialAnterior() {
         assertThatThrownBy(() -> servicio(true).rollRate(FIN, INICIO)).isInstanceOf(IllegalArgumentException.class);
     }
